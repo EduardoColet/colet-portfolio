@@ -86,6 +86,7 @@ export const renderHome = ({ revealed }) => `
       <a class="btn btn--primary" href="${profile.resume}" target="_blank" rel="noopener">${t(ui.resume)} ${arrow}</a>
       <a class="btn" href="#contato">${t(ui.nav.contact)}</a>
     </div>
+    <div class="hero__stage" aria-hidden="true"></div>
     <div class="hero__scroll" aria-hidden="true"><span class="hero__mouse"><span></span></span></div>
     <div class="hero__moire" aria-hidden="true"></div>
   </section>

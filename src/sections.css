@@ -87,9 +87,11 @@
   font-size: 0.75rem;
 }
 .section-head__title {
+  font-family: var(--display);
+  font-weight: 400;
   font-size: clamp(2.25rem, 5vw, 4rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
 }
 
 /* ---------- Sobre: local e idiomas ---------- */
@@ -160,7 +162,7 @@
 }
 .logo-tile--ui {
   background: color-mix(in srgb, var(--accent) 22%, var(--tile));
-  color: #2a1670;
+  color: #4a2410;
 }
 
 /* Etiquetas com logo */

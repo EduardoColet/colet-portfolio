@@ -70,7 +70,7 @@ function mountFilters() {
         ${splitRGB('d', -0.004, 0.004, mode)}
       </filter>
       <filter id="fx-ca-${mode}" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
-        ${splitRGB('SourceGraphic', -1.5, 1.5, mode)}
+        ${splitRGB('SourceGraphic', -0.8, 0.8, mode)}
       </filter>`,
         )
         .join('')}

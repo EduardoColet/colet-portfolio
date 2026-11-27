@@ -7,6 +7,7 @@ import { onLangChange } from './i18n.js'
 import { resolvedTheme, onThemeChange } from './theme.js'
 import { renderHome } from './home.js'
 import { initParticles } from './particles.js'
+import { initHero3D } from './hero3d.js'
 import { playIntro } from './intro.js'
 import { reduceMotion, finePointer, createLenis, renderNav, bindNav, setupCursor, autoplayVideos } from './shared.js'
 
@@ -32,14 +33,22 @@ const particles = !reduceMotion && hasWebGL ? initParticles({ lenis }) : null
 particles?.setTheme(resolvedTheme())
 onThemeChange((mode) => particles?.setTheme(mode))
 
+// Notebook + celular 3D do hero (o canvas é criado uma vez e movido a cada render da home)
+const hero3d = hasWebGL ? initHero3D({ reduceMotion }) : null
+hero3d?.attach(document.querySelector('.hero__stage'))
+
 setupCursor()
 
 // ---------- Loader + intro ----------
 if (reduceMotion) {
   document.querySelector('.loader').remove()
   lenis.start()
+  hero3d?.open({ immediate: true })
 } else {
-  playIntro({ lenis, particles }).then(() => (introDone = true))
+  playIntro({ lenis, particles }).then(() => {
+    introDone = true
+    hero3d?.open()
+  })
 }
 
 // ---------- Animações de scroll ----------
@@ -134,6 +143,8 @@ function animate() {
       scrollTrigger: { trigger: '.contact__email', start: 'top 90%' },
     })
 
+    hero3d?.bindScroll()
+
     // Criado por último para que as posições considerem o restante da página.
     particles?.bindScroll()
   })
@@ -175,6 +186,7 @@ onLangChange(() => {
   mm.revert()
   renderNav()
   app.innerHTML = renderHome({ revealed: introDone })
+  hero3d?.attach(document.querySelector('.hero__stage'))
   animate()
   autoplayVideos(app)
   bindMagnetic()
