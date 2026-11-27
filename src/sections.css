@@ -162,7 +162,7 @@
 }
 .logo-tile--ui {
   background: color-mix(in srgb, var(--accent) 22%, var(--tile));
-  color: #4a2410;
+  color: #2a1670;
 }
 
 /* Etiquetas com logo */

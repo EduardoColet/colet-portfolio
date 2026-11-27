@@ -8,14 +8,14 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 // O canvas é criado uma vez e movido entre re-renderizações da home (troca de idioma).
 
 const P = {
-  cream: '#fbf3e7',
-  sand: '#f0e1cb',
-  card: '#fffaf1',
-  brown: '#2b1b12',
-  terracotta: '#b1491e',
-  caramel: '#dd7b3d',
-  muted: '#9a8372',
-  line: 'rgba(43, 27, 18, 0.12)',
+  cream: '#f4f3f7',
+  sand: '#e9e7ef',
+  card: '#ffffff',
+  brown: '#15131a',
+  terracotta: '#6a3fe0',
+  caramel: '#a385ff',
+  muted: '#8d8998',
+  line: 'rgba(21, 19, 26, 0.12)',
 }
 
 const FONT = '"Space Grotesk", system-ui, sans-serif'
@@ -52,7 +52,7 @@ function drawDashboard(ctx, W, H) {
   ctx.fillText('Telemetria Stara', 140, 33)
 
   // barra lateral
-  ctx.fillStyle = '#f6eadb'
+  ctx.fillStyle = '#efedf5'
   ctx.fillRect(0, 64, 240, H - 64)
   const items = ['Visão geral', 'Máquinas', 'Talhões', 'Operações', 'Relatórios']
   items.forEach((label, i) => {
@@ -98,7 +98,7 @@ function drawDashboard(ctx, W, H) {
     ctx.fillStyle = P.brown
     ctx.font = `700 52px ${FONT}`
     ctx.fillText(value, x + 26, y + 96)
-    ctx.fillStyle = 'rgba(221, 123, 61, 0.18)'
+    ctx.fillStyle = 'rgba(163, 133, 255, 0.18)'
     rr(ctx, x + 232, y + 28, 80, 34, 17)
     ctx.fill()
     ctx.fillStyle = P.terracotta
@@ -121,7 +121,7 @@ function drawDashboard(ctx, W, H) {
   ctx.fillStyle = P.brown
   ctx.font = `600 24px ${FONT}`
   ctx.fillText('Velocidade média (km/h)', cx + 30, cy + 44)
-  ctx.strokeStyle = 'rgba(43, 27, 18, 0.08)'
+  ctx.strokeStyle = 'rgba(21, 19, 26, 0.08)'
   ctx.lineWidth = 1.5
   for (let i = 0; i < 5; i++) {
     const gy = cy + 100 + i * 70
@@ -146,8 +146,8 @@ function drawDashboard(ctx, W, H) {
   area.lineTo(px(0), cy + ch - 50)
   area.closePath()
   const g = ctx.createLinearGradient(0, cy + 100, 0, cy + ch)
-  g.addColorStop(0, 'rgba(221, 123, 61, 0.38)')
-  g.addColorStop(1, 'rgba(221, 123, 61, 0)')
+  g.addColorStop(0, 'rgba(163, 133, 255, 0.38)')
+  g.addColorStop(1, 'rgba(163, 133, 255, 0)')
   ctx.fillStyle = g
   ctx.fill(area)
   ctx.strokeStyle = P.terracotta
@@ -176,7 +176,7 @@ function drawDashboard(ctx, W, H) {
   const parts = [
     [0.52, P.terracotta],
     [0.28, P.caramel],
-    [0.2, '#e8c9a0'],
+    [0.2, '#cfc2f5'],
   ]
   let a0 = -Math.PI / 2
   ctx.lineWidth = 40
@@ -221,7 +221,7 @@ function drawPhone(ctx, W, H) {
   const cy = 400
   ctx.lineWidth = 34
   ctx.lineCap = 'round'
-  ctx.strokeStyle = '#ecd9bf'
+  ctx.strokeStyle = '#dcd6ee'
   ctx.beginPath()
   ctx.arc(cx, cy, 130, Math.PI * 0.75, Math.PI * 2.25)
   ctx.stroke()
@@ -253,7 +253,7 @@ function drawPhone(ctx, W, H) {
     ctx.strokeStyle = P.line
     ctx.lineWidth = 2
     ctx.stroke()
-    ctx.fillStyle = 'rgba(221, 123, 61, 0.2)'
+    ctx.fillStyle = 'rgba(163, 133, 255, 0.2)'
     rr(ctx, 52, y + 22, 44, 44, 14)
     ctx.fill()
     ctx.fillStyle = P.brown
@@ -268,7 +268,7 @@ function drawPhone(ctx, W, H) {
 
 function drawKeys(ctx, W, H) {
   ctx.clearRect(0, 0, W, H)
-  ctx.fillStyle = '#1c1511'
+  ctx.fillStyle = '#17151c'
   const cols = 14
   const rows = 5
   const gap = 8
@@ -295,7 +295,7 @@ function drawChip(ctx, W, H, label, bg, fg) {
   ctx.fillStyle = bg
   rr(ctx, 6, 6, W - 12, H - 12, (H - 12) / 2)
   ctx.fill()
-  ctx.strokeStyle = 'rgba(251, 243, 231, 0.85)'
+  ctx.strokeStyle = 'rgba(244, 243, 247, 0.85)'
   ctx.lineWidth = 5
   ctx.stroke()
   ctx.fillStyle = fg
@@ -309,9 +309,9 @@ function shadowTexture() {
   const c = makeCanvas(256, 256)
   const ctx = c.getContext('2d')
   const g = ctx.createRadialGradient(128, 128, 8, 128, 128, 126)
-  g.addColorStop(0, 'rgba(43, 27, 18, 0.55)')
-  g.addColorStop(0.55, 'rgba(43, 27, 18, 0.2)')
-  g.addColorStop(1, 'rgba(43, 27, 18, 0)')
+  g.addColorStop(0, 'rgba(21, 19, 26, 0.55)')
+  g.addColorStop(0.55, 'rgba(21, 19, 26, 0.2)')
+  g.addColorStop(1, 'rgba(21, 19, 26, 0)')
   ctx.fillStyle = g
   ctx.fillRect(0, 0, 256, 256)
   const t = new THREE.CanvasTexture(c)
@@ -341,10 +341,10 @@ export function initHero3D({ reduceMotion = false } = {}) {
   camera.position.set(0, 1.5, CAM_Z)
   camera.lookAt(0, 1.0, 0)
 
-  const sun = new THREE.DirectionalLight('#ffd9b3', 2.4)
+  const sun = new THREE.DirectionalLight('#e9e4ff', 2.4)
   sun.position.set(-4, 7, 6)
   scene.add(sun)
-  const rim = new THREE.DirectionalLight('#ffb27a', 1.2)
+  const rim = new THREE.DirectionalLight('#b9a1ff', 1.2)
   rim.position.set(5, 3, -4)
   scene.add(rim)
 
@@ -357,8 +357,8 @@ export function initHero3D({ reduceMotion = false } = {}) {
   }
 
   // Material de alumínio
-  const metal = new THREE.MeshStandardMaterial({ color: '#cdc4b8', metalness: 0.88, roughness: 0.34 })
-  const dark = new THREE.MeshStandardMaterial({ color: '#17110d', metalness: 0.3, roughness: 0.6 })
+  const metal = new THREE.MeshStandardMaterial({ color: '#cbcad2', metalness: 0.88, roughness: 0.34 })
+  const dark = new THREE.MeshStandardMaterial({ color: '#121017', metalness: 0.3, roughness: 0.6 })
 
   const root = new THREE.Group()
   scene.add(root)
@@ -377,7 +377,7 @@ export function initHero3D({ reduceMotion = false } = {}) {
   drawKeys(keysCanvas.getContext('2d'), 1024, 400)
   const keys = new THREE.Mesh(
     new THREE.PlaneGeometry(2.9, 1.13),
-    new THREE.MeshBasicMaterial({ map: canvasTexture(keysCanvas), transparent: true, polygonOffset: true, polygonOffsetFactor: -2, toneMapped: false, color: '#8a8078' }),
+    new THREE.MeshBasicMaterial({ map: canvasTexture(keysCanvas), transparent: true, polygonOffset: true, polygonOffsetFactor: -2, toneMapped: false, color: '#8a8892' }),
   )
   keys.rotation.x = -Math.PI / 2
   keys.position.set(0, 0.1108, -0.52)
@@ -385,7 +385,7 @@ export function initHero3D({ reduceMotion = false } = {}) {
 
   const pad = new THREE.Mesh(
     new RoundedBoxGeometry(1.15, 0.004, 0.72, 2, 0.002),
-    new THREE.MeshStandardMaterial({ color: '#bdb3a6', metalness: 0.85, roughness: 0.5 }),
+    new THREE.MeshStandardMaterial({ color: '#bab8c4', metalness: 0.85, roughness: 0.5 }),
   )
   pad.position.set(0, 0.111, 0.66)
   laptop.add(pad)
@@ -420,7 +420,7 @@ export function initHero3D({ reduceMotion = false } = {}) {
   const phone = new THREE.Group()
   const phoneBody = new THREE.Mesh(
     new RoundedBoxGeometry(1.0, 2.05, 0.1, 4, 0.14),
-    new THREE.MeshStandardMaterial({ color: '#2a2019', metalness: 0.8, roughness: 0.3 }),
+    new THREE.MeshStandardMaterial({ color: '#1d1b24', metalness: 0.8, roughness: 0.3 }),
   )
   phone.add(phoneBody)
   const phoneCanvas = makeCanvas(540, 1120)
@@ -438,9 +438,9 @@ export function initHero3D({ reduceMotion = false } = {}) {
   const floaters = new THREE.Group()
   root.add(floaters)
   const chipDefs = [
-    ['Flutter', '#b1491e', '#fbf3e7', [-1.5, 2.85, 1.2], 0.0],
-    ['Node.js', '#dd7b3d', '#2b1b12', [1.7, 3.0, 0.4], 1.7],
-    ['AWS', '#2b1b12', '#fbf3e7', [0.35, -0.42, 2.4], 3.1],
+    ['Flutter', '#6a3fe0', '#f4f3f7', [-1.5, 2.85, 1.2], 0.0],
+    ['Node.js', '#a385ff', '#15131a', [1.7, 3.0, 0.4], 1.7],
+    ['AWS', '#15131a', '#f4f3f7', [0.35, -0.42, 2.4], 3.1],
   ]
   const chips = chipDefs.map(([label, bg, fg, pos, phase]) => {
     const c = makeCanvas(440, 160)

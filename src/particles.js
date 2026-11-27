@@ -311,8 +311,8 @@ export function initParticles({ lenis }) {
     uTilt: { value: new THREE.Vector2() },
     uOffset: { value: new THREE.Vector3() },
     uOpacity: { value: 0.9 },
-    uColorA: { value: new THREE.Color('#f4e8d8') },
-    uColorB: { value: new THREE.Color('#e8924f') },
+    uColorA: { value: new THREE.Color('#eeecf3') },
+    uColorB: { value: new THREE.Color('#a385ff') },
   }
 
   const material = new THREE.ShaderMaterial({
@@ -338,7 +338,7 @@ export function initParticles({ lenis }) {
       uTime: uniforms.uTime,
       uPixelRatio: uniforms.uPixelRatio,
       uIntro: uniforms.uIntro,
-      uColor: { value: new THREE.Color('#f3dcc0') },
+      uColor: { value: new THREE.Color('#e6dcff') },
     },
     transparent: true,
     depthWrite: false,
@@ -434,11 +434,11 @@ export function initParticles({ lenis }) {
     // Mistura aditiva some no fundo claro: no tema claro as partículas ficam escuras e com mistura normal.
     setTheme(mode) {
       const light = mode === 'light'
-      uniforms.uColorA.value.set(light ? '#6b4a3a' : '#f4e8d8')
+      uniforms.uColorA.value.set(light ? '#5d5870' : '#eeecf3')
       uniforms.uOpacity.value = light ? 0.55 : 0.9
       uniforms.uSize.value = light ? 22 : 30
-      uniforms.uColorB.value.set(light ? '#b1491e' : '#e8924f')
-      dustMaterial.uniforms.uColor.value.set(light ? '#c98a5a' : '#f3dcc0')
+      uniforms.uColorB.value.set(light ? '#6a3fe0' : '#a385ff')
+      dustMaterial.uniforms.uColor.value.set(light ? '#8b6fd6' : '#e6dcff')
       for (const m of [material, dustMaterial]) {
         m.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending
         m.needsUpdate = true

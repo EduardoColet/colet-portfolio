@@ -9,7 +9,7 @@ const read = () => {
     const v = localStorage.getItem(KEY)
     if (order.includes(v)) return v
   } catch {}
-  return 'light'
+  return 'system'
 }
 
 export let preference = read()

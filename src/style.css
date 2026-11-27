@@ -1,16 +1,15 @@
 :root {
-  /* Escuro quente: espresso + caramelo */
-  --bg: #150e0a;
-  --bg-2: #1f1611;
-  --card: #1a120d;
-  --fg: #f4e8d8;
-  --muted: #a39080;
-  --icon-muted: #7e6e61;
-  --accent: #e8924f;
-  --accent-ink: #f0a76d;
-  --line: rgba(244, 232, 216, 0.13);
-  --loader-bg: #1f1611;
-  --tile: #f4efe6;
+  --bg: #0c0b0f;
+  --bg-2: #15131a;
+  --card: #121017;
+  --fg: #eeecf3;
+  --muted: #8d8a96;
+  --icon-muted: #6f6c78;
+  --accent: #a385ff;
+  --accent-ink: #b9a1ff;
+  --line: rgba(238, 236, 243, 0.12);
+  --loader-bg: #18161d;
+  --tile: #f4f5f0;
   --pad: clamp(1rem, 4vw, 3rem);
   --font: 'Space Grotesk', system-ui, sans-serif;
   --display: 'Bagel Fat One', 'Space Grotesk', system-ui, sans-serif;
@@ -18,19 +17,19 @@
   color-scheme: dark;
 }
 
-/* Tema claro quente (padrão): creme, café e terracota */
+/* Tema claro (o atributo é aplicado no <head> antes do primeiro paint) */
 :root[data-theme='light'] {
-  --bg: #f3e9db;
-  --bg-2: #e9dac6;
-  --card: #faf3e8;
-  --fg: #2b1b12;
-  --muted: #7b6556;
-  --icon-muted: #a48e7c;
-  --accent: #dd7b3d;
-  --accent-ink: #b1491e;
-  --line: rgba(43, 27, 18, 0.14);
-  --loader-bg: #e9dac6;
-  --tile: #fffaf1;
+  --bg: #f4f3f7;
+  --bg-2: #e9e7ef;
+  --card: #fcfbfe;
+  --fg: #15131a;
+  --muted: #5f5b69;
+  --icon-muted: #8d8998;
+  --accent: #a385ff;
+  --accent-ink: #6a3fe0;
+  --line: rgba(21, 19, 26, 0.12);
+  --loader-bg: #e9e7ef;
+  --tile: #ffffff;
   color-scheme: light;
 }
 
@@ -297,7 +296,7 @@ main {
   font-size: clamp(3.5rem, 13.5vw, 13rem);
   line-height: 0.92;
   letter-spacing: -0.01em;
-  color: var(--accent-ink);
+  color: var(--fg);
   position: relative;
   z-index: 1;
 }
